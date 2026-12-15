@@ -1,0 +1,14 @@
+diff --git a/src/sass/gtk/_common-3.0.scss b/src/sass/gtk/_common-3.0.scss
+--- a/src/sass/gtk/_common-3.0.scss
++++ b/src/sass/gtk/_common-3.0.scss
+@@ -3936,2 +3936,10 @@ button.titlebutton:not(.suggested-action):not(.destructive-action) {
+     @extend %mac_window_button;
++    // Chromium rasterizes each button separately. Leave a transparent edge
++    // for fractional scaling and take it out of the existing horizontal margin.
++    &.chromium {
++      border: 1px solid transparent;
++      background-clip: padding-box;
++      margin: 0 ($space-size - 3px);
++    }
++
+     .background.csd headerbar.titlebar.default-decoration & { @extend %firefox_window_button; }
