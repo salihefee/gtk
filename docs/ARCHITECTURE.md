@@ -1,3 +1,29 @@
+# GNOME 51 styles
+
+[sources/build/gnome.py](../sources/build/gnome.py) generates three related styles from the selected Catppuccin palette.
+
+- Plain GTK 4 imports the installed GTK 4.24 Default stylesheet for the flavor and applies [widget colors](../sources/gnome/gtk.css). The high contrast branch delegates to GTK.
+- libadwaita 1.10 supplies its own widget styles. The user stylesheet contains only semantic [CSS variables](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1-latest/css-variables.html) on `:root`. Filled controls use the higher contrast of white and black. Latte uses a separate lightness limit for accent text.
+- Shell 51 loads the [User Themes stylesheet](../sources/gnome/gnome-shell.css) over its default stylesheet. The template targets Shell's St widgets, whose CSS syntax differs from GTK's. Unchanged rules come from Shell.
+
+When updating, compare the [GTK changes](https://github.com/GNOME/gtk/blob/4.24.2/NEWS), [libadwaita changes](https://github.com/GNOME/libadwaita/blob/1.10.0/NEWS) and [Shell changes](https://github.com/GNOME/gnome-shell/blob/51.2/NEWS). Check resource paths and selectors against the installed stylesheets.
+
+See the [Shell 46–51 changes and remaining system accents](SHELL.md) for version-specific details.
+
+## Validation
+
+Build unpacked themes into `build` and run each parser in a separate process with system Python, PyGObject and a graphical session. These paths match CachyOS. Other distributions may install the Shell and Mutter libraries elsewhere.
+
+```sh
+python3 tests/check_styles.py 3.0 build
+python3 tests/check_styles.py 4.0 build
+GI_TYPELIB_PATH=/usr/lib/gnome-shell:/usr/lib/mutter-51 \
+LD_LIBRARY_PATH=/usr/lib/gnome-shell:/usr/lib/mutter-51 \
+python3 tests/check_styles.py shell build
+```
+
+These checks catch load and syntax errors. For visual testing, check light and dark apps, selected rows, suggested actions, quick settings and the calendar.
+
 ## Build pipeline
 
 The GTK port has a fairly complicated build pipeline / system, chiefly stemming from our use of Colloid as a base theme.
@@ -49,7 +75,7 @@ $float: 'false';
 
 We edit in the correct palette import for the flavour we're building, and set the other variables based on user / build state input.
 
-With the tweaks setup, we can now invoke `sassc` (the SCSS compiler) to build all of our CSS files. We run all of the SCSS builds in parallel, for performance.
+With the tweaks setup, we can now invoke `sassc` (or Python’s `pysassc` fallback) (the SCSS compiler) to build the remaining Colloid styles. We run all of the SCSS builds in parallel, for performance.
 With the SCSS complete, we have now finished most of the work required for the build.
 
 ## Assets

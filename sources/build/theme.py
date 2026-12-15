@@ -1,11 +1,14 @@
+import glob
 import os
 import shutil
 import subprocess
-import glob
+import sys
 import zipfile
+
+from .context import DARK_LIGHT, IS_DARK, IS_LIGHT, IS_WINDOW_NORMAL, BuildContext
+from .gnome import build_gnome
 from .logger import logger
-from .utils import find_and_replace, Subsitution
-from .context import BuildContext, IS_DARK, IS_LIGHT, IS_WINDOW_NORMAL, DARK_LIGHT
+from .utils import Subsitution, find_and_replace
 
 
 def apply_tweaks(ctx: BuildContext):
@@ -36,11 +39,9 @@ def apply_tweaks(ctx: BuildContext):
         ctx.apply_tweak("float", "'false'", "'true'")
 
 
-SASSC_OPT = ["-M", "-t", "expanded"]
-
-
 def compile_sass(src: str, dest: str) -> subprocess.Popen:
-    return subprocess.Popen(["sassc", *SASSC_OPT, src, dest])
+    compiler = ["sassc"] if shutil.which("sassc") else [sys.executable, "-m", "pysassc"]
+    return subprocess.Popen([*compiler, "-t", "expanded", src, dest])
 
 
 def execute_build(ctx: BuildContext):
@@ -56,7 +57,7 @@ def execute_build(ctx: BuildContext):
         file.write("[Desktop Entry]\n")
         file.write("Type=X-GNOME-Metatheme\n")
         file.write(f"Name={ctx.build_id()}\n")
-        file.write("Comment=An Flat Gtk+ theme based on Elegant Design\n")
+        file.write("Comment=Catppuccin for GNOME\n")
         file.write("Encoding=UTF-8\n")
         file.write("\n")
         file.write("[X-GNOME-Metatheme]\n")
@@ -68,18 +69,7 @@ def execute_build(ctx: BuildContext):
 
     sassc_tasks = []
 
-    os.makedirs(f"{output_dir}/gnome-shell", exist_ok=True)
-    shutil.copyfile(
-        f"{src_dir}/main/gnome-shell/pad-osd.css",
-        f"{output_dir}/gnome-shell/pad-osd.css",
-    )
-
-    sassc_tasks.append(
-        compile_sass(
-            f"{src_dir}/main/gnome-shell/gnome-shell{ctx.apply_suffix(DARK_LIGHT)}.scss",
-            f"{output_dir}/gnome-shell/gnome-shell.css",
-        )
-    )
+    build_gnome(ctx)
 
     os.makedirs(f"{output_dir}/gtk-3.0", exist_ok=True)
     sassc_tasks.append(
@@ -95,20 +85,6 @@ def execute_build(ctx: BuildContext):
         )
     )
 
-    os.makedirs(f"{output_dir}/gtk-4.0", exist_ok=True)
-    sassc_tasks.append(
-        compile_sass(
-            f"{src_dir}/main/gtk-4.0/gtk{ctx.apply_suffix(DARK_LIGHT)}.scss",
-            f"{output_dir}/gtk-4.0/gtk.css",
-        )
-    )
-    sassc_tasks.append(
-        compile_sass(
-            f"{src_dir}/main/gtk-4.0/gtk-Dark.scss",
-            f"{output_dir}/gtk-4.0/gtk-dark.css",
-        )
-    )
-
     os.makedirs(f"{output_dir}/cinnamon", exist_ok=True)
     sassc_tasks.append(
         compile_sass(
@@ -117,8 +93,10 @@ def execute_build(ctx: BuildContext):
         )
     )
 
-    for task in sassc_tasks:
-        task.wait()
+    statuses = [task.wait() for task in sassc_tasks]
+    for task, status in zip(sassc_tasks, statuses):
+        if status:
+            raise subprocess.CalledProcessError(status, task.args)
 
     os.makedirs(f"{output_dir}/metacity-1", exist_ok=True)
     shutil.copyfile(
@@ -179,27 +157,14 @@ def make_assets(ctx: BuildContext):
         f"{output_dir}/cinnamon/thumbnail.png",
     )
 
-    os.makedirs(f"{output_dir}/gnome-shell/assets", exist_ok=True)
-    for file in glob.glob(f"{src_dir}/assets/gnome-shell/theme/*.svg"):
-        shutil.copy(file, f"{output_dir}/gnome-shell/assets")
-
     shutil.copytree(
         f"{src_dir}/assets/gtk/assets",
         f"{output_dir}/gtk-3.0/assets",
         dirs_exist_ok=True,
     )
-    shutil.copytree(
-        f"{src_dir}/assets/gtk/assets",
-        f"{output_dir}/gtk-4.0/assets",
-        dirs_exist_ok=True,
-    )
     shutil.copyfile(
         f"{src_dir}/assets/gtk/thumbnail{ctx.apply_suffix(IS_DARK)}.svg",
         f"{output_dir}/gtk-3.0/thumbnail.png",
-    )
-    shutil.copyfile(
-        f"{src_dir}/assets/gtk/thumbnail{ctx.apply_suffix(IS_DARK)}.svg",
-        f"{output_dir}/gtk-4.0/thumbnail.png",
     )
 
     theme_color = ctx.accent.hex
@@ -216,24 +181,7 @@ def make_assets(ctx: BuildContext):
             Subsitution(find="#3c84f7", replace=theme_color),
         )
 
-    for file in glob.glob(f"{output_dir}/gnome-shell/assets/*.svg"):
-        find_and_replace(
-            file,
-            Subsitution(find="#5b9bf8", replace=theme_color),
-            Subsitution(find="#3c84f7", replace=theme_color),
-        )
-
     for file in glob.glob(f"{output_dir}/gtk-3.0/assets/*.svg"):
-        find_and_replace(
-            file,
-            Subsitution(find="#5b9bf8", replace=theme_color),
-            Subsitution(find="#3c84f7", replace=theme_color),
-            Subsitution(find="#ffffff", replace=background),
-            Subsitution(find="#2c2c2c", replace=background),
-            Subsitution(find="#3c3c3c", replace=background_alt),
-        )
-
-    for file in glob.glob(f"{output_dir}/gtk-4.0/assets/*.svg"):
         find_and_replace(
             file,
             Subsitution(find="#5b9bf8", replace=theme_color),
@@ -256,11 +204,6 @@ def make_assets(ctx: BuildContext):
             Subsitution(find="#2c2c2c", replace=background),
         )
 
-        find_and_replace(
-            f"{output_dir}/gtk-4.0/thumbnail.png",
-            Subsitution(find="#5b9bf8", replace=theme_color),
-            Subsitution(find="#2c2c2c", replace=background),
-        )
     else:
         find_and_replace(
             f"{output_dir}/cinnamon/thumbnail.png",
@@ -275,12 +218,6 @@ def make_assets(ctx: BuildContext):
             Subsitution(find="#3c84f7", replace=theme_color),
         )
 
-        find_and_replace(
-            f"{output_dir}/gtk-4.0/thumbnail.png",
-            Subsitution(find="#f2f2f2", replace=titlebar),
-            Subsitution(find="#3c84f7", replace=theme_color),
-        )
-
     for file in glob.glob(f"{src_dir}/assets/cinnamon/common-assets/*.svg"):
         shutil.copy(file, f"{output_dir}/cinnamon/assets")
 
@@ -289,17 +226,8 @@ def make_assets(ctx: BuildContext):
     ):
         shutil.copy(file, f"{output_dir}/cinnamon/assets")
 
-    for file in glob.glob(f"{src_dir}/assets/gnome-shell/common-assets/*.svg"):
-        shutil.copy(file, f"{output_dir}/gnome-shell/assets")
-
-    for file in glob.glob(
-        f"{src_dir}/assets/gnome-shell/assets{ctx.apply_suffix(IS_DARK)}/*.svg"
-    ):
-        shutil.copy(file, f"{output_dir}/gnome-shell/assets")
-
     for file in glob.glob(f"{src_dir}/assets/gtk/symbolics/*.svg"):
         shutil.copy(file, f"{output_dir}/gtk-3.0/assets")
-        shutil.copy(file, f"{output_dir}/gtk-4.0/assets")
 
     for file in glob.glob(
         f"{src_dir}/assets/metacity-1/assets{ctx.apply_suffix(IS_WINDOW_NORMAL)}/*.svg"
@@ -370,21 +298,3 @@ def build_with_context(ctx: BuildContext):
             f"{ctx.output_root}/{ctx.build_id()}.zip",
             True,
         )
-
-
-def gnome_shell_version(src_dir):
-    # Hardcoded here, Colloid checks for this on end user machines
-    # but we cannot do that. Old build system would've resulted in this too.
-    gs_version = "46-0"
-
-    shutil.copyfile(
-        f"{src_dir}/sass/gnome-shell/_common.scss",
-        f"{src_dir}/sass/gnome-shell/_common-temp.scss",
-    )
-    find_and_replace(
-        f"{src_dir}/sass/gnome-shell/_common-temp.scss",
-        Subsitution(
-            find="@import 'widgets-40-0';",
-            replace=f"@import 'widgets-{gs_version}';",
-        ),
-    )

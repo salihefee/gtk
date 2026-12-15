@@ -14,9 +14,8 @@ It also contains our patches for Colloid, alongside the core build system implem
 `build.py` is the entrypoint to the build system, placed at the root for convenience. The plumbing this utilizes is in
 `sources/build`.
 
-`install.py` is our officially supported install script, which will automate the process of pulling the release, extracting it,
-and optionally adding symlinks for GTK-4.0 support. This script intentionally has no dependencies other than Python 3 itself.
-This keeps the end user experience simple and reproducible. Do not add external dependencies to this script.
+`install.py` builds from this checkout by default. The `--from-artifact` path only needs Python's standard library.
+See [Usage](USAGE.md) for setup and validation.
 
 ### Patching colloid
 > [!TIP]
@@ -31,7 +30,7 @@ Once the build script patches the submodule, it will write a file into
 The palette patches are generated through `whiskers`,
 so if you're changing them, they will need regenerated. Simply run `whiskers palette.tera` to rebuild them.
 
-The process for building the theme is [documented in the README](./README.md#building).
+The process for building the theme is [documented in the usage guide](USAGE.md).
 
 ### Upstreaming procedure
 
@@ -73,10 +72,8 @@ It is advised to pass a `--dest` when running in this mode, because the released
 This wil cause conflicts when you install, if you already had that theme installed. Passing a different destination allows you to move the
 extracted folders to `~/.local/share/themes` yourself, adding a suffix as appropriate to avoid conflicts.
 
-> [!WARNING]
-> If you pass `--link` to the install script when working from a PR, it will forcibly overwrite your `~/.config/gtk-4.0/` symlinks.
-> You will have to reinstall / relink to revert this.
+The installer refuses to replace an unrelated GTK 4 stylesheet or symlink.
 
 ### Useful resources
-- GNOME-shell sources: https://gitlab.gnome.org/GNOME/gnome-shell/-/tree/gnome-46/data/theme
+- GNOME-shell sources: https://gitlab.gnome.org/GNOME/gnome-shell/-/tree/51.2/data/theme
 - GTK inspector guide: https://developer.gnome.org/documentation/tools/inspector.html

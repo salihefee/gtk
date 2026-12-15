@@ -1,18 +1,28 @@
-from argparse import Namespace
 import shutil
+from argparse import Namespace
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
-from .patches import apply_colloid_patches
-from .theme import build_with_context, gnome_shell_version
-from .utils import init_tweaks_temp
-from .context import Tweaks, BuildContext
-from .logger import logger
 from catppuccin import PALETTE
+
+from .context import BuildContext, Tweaks
+from .logger import logger
+from .patches import apply_colloid_patches
+from .theme import build_with_context
+from .utils import init_tweaks_temp
 
 
 def execute_build(git_root: str, args: Namespace):
 
     colloid_dir = f"{git_root}/sources/colloid"
-    colloid_tmp_dir = f"{git_root}/.tmp/colloid-tmp-{args.flavor}"
+    if not Path(colloid_dir, "src").is_dir():
+        raise RuntimeError("Run git submodule update --init before building")
+    Path(git_root, ".tmp").mkdir(exist_ok=True)
+    with TemporaryDirectory(dir=f"{git_root}/.tmp") as tmp:
+        build_all(git_root, args, colloid_dir, f"{tmp}/colloid")
+
+
+def build_all(git_root, args, colloid_dir, colloid_tmp_dir):
     shutil.copytree(colloid_dir, colloid_tmp_dir)
     src_dir = colloid_tmp_dir + "/src"
 
@@ -61,14 +71,10 @@ def execute_build(git_root: str, args: Namespace):
         logger.info("Building temp tweaks file")
         init_tweaks_temp(src_dir)
 
-        logger.info("Inserting gnome-shell imports")
-        gnome_shell_version(src_dir)
-
         logger.info("Building main theme")
         build_with_context(ctx)
 
         logger.info(f"Completed {palette.identifier} with {accent.identifier}")
         print()
 
-    shutil.rmtree(colloid_tmp_dir)
     logger.info("Done!")

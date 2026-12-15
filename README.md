@@ -1,19 +1,26 @@
-<h2 align="center">🚧 This repository has been archived 🚧</h2>
+# Catppuccin for GNOME 51
 
-GTK, while being one of our most popular ports, can only be described as a
-nightmare to consistently theme and maintain. To understand why this port has
-been archived, please see [#262](https://github.com/catppuccin/gtk/issues/262).
+This fork of [Catppuccin GTK](https://github.com/catppuccin/gtk/issues/262) targets GNOME Shell 51, GTK 4.24, libadwaita 1.10 and GTK 3.24.
+It keeps Colloid for GTK 3 and uses the current GNOME styles for widget layout in GTK 4 and Shell.
 
-We recognise that users will still want to theme GTK in Catppuccin. This
-repository has been heavily refactored to be more maintainable and
-understandable by others. The usage and installation instructions can be found
-in [docs/USAGE.md](/docs/USAGE.md) and a detailed description of the codebase
-structure can be found in [docs/ARCHITECTURE.md](/docs/ARCHITECTURE.md).
+## Build a theme
 
-Good luck.
+From the checkout, with Git and Python 3.11 or newer installed, run
 
-&nbsp;
+```sh
+git submodule update --init
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python build.py mocha -a blue -d build
+```
 
-<p align="center"><img src="https://raw.githubusercontent.com/catppuccin/catppuccin/main/assets/footers/gray0_ctp_on_line.svg?sanitize=true" /></p>
-<p align="center">Copyright &copy; 2021-present <a href="https://github.com/catppuccin" target="_blank">Catppuccin Org</a>
-<p align="center"><a href="https://github.com/catppuccin/gtk/blob/main/LICENSE"><img src="https://img.shields.io/static/v1.svg?style=for-the-badge&label=License&message=GPLv3&logoColor=d9e0ee&colorA=363a4f&colorB=b7bdf8"/></a></p>
+This creates `build/catppuccin-mocha-blue-standard+default` without applying it.
+All four flavors and 14 accents are available. See [installation and rollback](docs/USAGE.md) for GTK, libadwaita and GNOME Shell.
+
+The archived upstream releases do not include these changes.
+See [architecture](docs/ARCHITECTURE.md) for how the styles are generated and tested.
+
+## Credits
+
+Based on [Catppuccin GTK](https://github.com/catppuccin/gtk) and [Colloid](https://github.com/vinceliuice/Colloid-gtk-theme) by vinceliuice.
+Copyright © 2021–present Catppuccin Org and contributors. [GPLv3](LICENSE).

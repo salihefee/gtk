@@ -1,1 +1,2 @@
-catppuccin>=2.0.0
+catppuccin>=2.0.0,<4
+libsass>=0.23.0

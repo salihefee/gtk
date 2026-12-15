@@ -1,0 +1,33 @@
+/* Named theme for plain GTK. Adwaita applications load only colors.css. */
+@media (prefers-contrast: more) {
+  @import url("resource:///org/gtk/libgtk/theme/Default/gtk.css");
+}
+@media not (prefers-contrast: more) {
+  @import url("resource:///org/gtk/libgtk/theme/Default/Default-$variant.css");
+}
+@import url("colors.css");
+
+@media not (prefers-contrast: more) {
+  .background {
+    background-color: var(--window-bg-color);
+    color: var(--window-fg-color);
+  }
+
+  headerbar, .sidebar {
+    background-image: none;
+    background-color: var(--headerbar-bg-color);
+    color: var(--headerbar-fg-color);
+  }
+
+  .view, textview > text, entry, list, popover > contents {
+    background-color: var(--view-bg-color);
+    color: var(--view-fg-color);
+  }
+
+  button.suggested-action, switch:checked, check:checked, radio:checked,
+  selection, row:selected, progress, highlight {
+    background-image: none;
+    background-color: var(--accent-bg-color);
+    color: var(--accent-fg-color);
+  }
+}

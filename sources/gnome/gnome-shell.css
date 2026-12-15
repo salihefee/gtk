@@ -1,0 +1,184 @@
+/* User Themes layers this over Shell's default stylesheet. */
+#panel {
+  background-color: $mantle;
+  $panel
+}
+
+#panel .panel-button, .popup-menu, .calendar, .datemenu-today-button {
+  color: $text;
+}
+
+#panel .panel-button#panelActivities .workspace-dot {
+  background-color: $accent;
+}
+
+.popup-menu-content, .candidate-popup-content, .modal-dialog,
+.osd-window, .search-section-content, #dash .dash-background {
+  background-color: $base;
+  border-color: $border;
+  color: $text;
+}
+
+.quick-settings-system-item .icon-button,
+.quick-toggle-has-menu .quick-toggle-menu-button,
+.quick-toggle, .quick-toggle-menu, .message, .events-button,
+.weather-button, .world-clocks-button, .search-entry {
+  background-color: $surface;
+  color: $text;
+}
+
+/* Keep slider controls flat until the pointer enters them. */
+.quick-slider .icon-button {
+  background-color: transparent;
+  color: $text;
+}
+
+.quick-toggle-has-menu .quick-toggle-separator {
+  background-color: $border;
+}
+
+.quick-toggle-has-menu:checked .quick-toggle-separator {
+  background-color: st-mix($on_accent, $accent, 24%);
+}
+
+.quick-settings-system-item .icon-button:hover,
+.quick-slider .icon-button:hover,
+.quick-toggle-has-menu .quick-toggle-menu-button:hover,
+.quick-toggle:hover, .message:hover, .events-button:hover,
+.weather-button:hover, .world-clocks-button:hover,
+.popup-menu-item:focus, .popup-menu-item:hover {
+  background-color: $hover;
+  color: $text;
+}
+
+.quick-settings-system-item .icon-button:active,
+.quick-slider .icon-button:active,
+.quick-toggle-menu .header .icon.active,
+.quick-toggle:checked, .quick-toggle-has-menu .quick-toggle-menu-button:checked,
+.toggle-switch:checked, .button.default {
+  background-color: $accent;
+  color: $on_accent;
+}
+
+.quick-toggle:checked:hover, .toggle-switch:checked:hover, .button.default:hover,
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:hover {
+  background-color: st-mix($accent, $on_accent, 90%);
+}
+
+.quick-toggle:active, .quick-toggle-has-menu .quick-toggle-menu-button:active {
+  background-color: $border;
+}
+
+.quick-toggle:checked:active,
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:active {
+  background-color: st-mix($accent, $on_accent, 82%);
+}
+
+/* Shell marks the default focus ring important. Keep keyboard focus visible. */
+.quick-settings-system-item .icon-button:focus, .quick-slider .icon-button:focus,
+.quick-slider .slider-bin:focus, .quick-toggle:focus,
+.quick-toggle-has-menu .quick-toggle-menu-button:focus {
+  box-shadow: inset 0 0 0 2px $accent !important;
+}
+
+.quick-toggle:checked:focus,
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:focus {
+  box-shadow: inset 0 0 0 2px $on_accent !important;
+}
+
+.toggle-switch:checked .handle {
+  background-color: $on_accent;
+}
+
+.slider {
+  color: $text;
+  -barlevel-background-color: $border;
+  -barlevel-active-background-color: $accent;
+}
+
+.search-entry:focus {
+  border-color: $accent;
+}
+
+/* Date menu. Shell sets important foregrounds on the month and today. */
+.calendar .calendar-month-header .calendar-month-label {
+  background-color: $surface;
+  color: $text !important;
+}
+
+.calendar .calendar-month-header .pager-button,
+.calendar .calendar-day {
+  background-color: $surface;
+  color: $text;
+}
+
+.calendar .calendar-day-heading, .calendar .calendar-week-number {
+  background-color: $surface;
+  color: $subtext;
+}
+
+.calendar .calendar-day.calendar-weekend {
+  color: $weekend;
+}
+
+.calendar .calendar-day.calendar-other-month {
+  color: $muted;
+}
+
+.calendar .calendar-day:hover, .calendar .calendar-month-header .pager-button:hover,
+.calendar .calendar-month-header .calendar-month-label:hover,
+.datemenu-today-button:hover {
+  background-color: $hover;
+  color: $text;
+}
+
+.calendar .calendar-day:selected, .calendar .calendar-day:focus,
+.calendar .calendar-month-header .pager-button:focus, .datemenu-today-button:focus {
+  box-shadow: inset 0 0 0 2px $accent !important;
+}
+
+.calendar .calendar-day.calendar-today {
+  background-color: $accent;
+  color: $on_accent !important;
+}
+
+.calendar .calendar-day.calendar-today:focus {
+  box-shadow: inset 0 0 0 2px $on_accent !important;
+}
+
+.calendar .calendar-day.calendar-today.calendar-day-with-events {
+  background-image: url("resource:///org/gnome/shell/theme/$event_dot") !important;
+}
+
+/* Notification column and calendar cards */
+.message-list {
+  border-color: $hover;
+}
+
+.message-list .message-list-placeholder {
+  color: $muted;
+}
+
+.message .message-header, .message .event-time,
+.events-button .events-title, .events-button .event-time,
+.events-button .event-placeholder, .world-clocks-button .world-clocks-header,
+.world-clocks-button .world-clocks-timezone, .weather-button .weather-header {
+  color: $subtext;
+}
+
+.message-notification-group .message-group-title,
+.message .message-header .message-close-button,
+.message .message-header .message-expand-button {
+  color: $text;
+}
+
+.message-list-controls .message-list-clear-button,
+.message-notification-group .message-collapse-button {
+  background-color: $surface;
+  color: $text;
+}
+
+.message-list-controls .message-list-clear-button:hover,
+.message-notification-group .message-collapse-button:hover {
+  background-color: $hover;
+}
