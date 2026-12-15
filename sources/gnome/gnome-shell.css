@@ -151,6 +151,28 @@
 }
 
 /* Notification column and calendar cards */
+.message:second-in-stack, .message:lower-in-stack {
+  background-color: $surface;
+}
+
+.message-media-control {
+  color: $text;
+}
+
+.message-media-control:hover {
+  background-color: $hover;
+  color: $text;
+}
+
+.message-media-control:active {
+  background-color: $border;
+  color: $text;
+}
+
+.message-media-control:insensitive {
+  color: $muted;
+}
+
 .message-list {
   border-color: $hover;
 }
@@ -182,3 +204,18 @@
 .message-notification-group .message-collapse-button:hover {
   background-color: $hover;
 }
+
+/* Translucent theme surfaces keep popup blur visible without extension recoloring. */
+.popup-menu-content {
+  background-color: rgba($base_rgb, 0.85);
+}
+
+.message, .message:second-in-stack, .message:lower-in-stack {
+  background-color: rgba($surface_rgb, 0.80);
+  border-color: $border;
+  color: $text;
+}
+
+.message:hover { background-color: $hover; }
+.message-media-control StIcon { color: $text; }
+.message-media-control:insensitive StIcon { color: $muted; }

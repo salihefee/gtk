@@ -25,6 +25,7 @@ def apply_colloid_patches(colloid_dir, patch_dir):
         "sass-palette-macchiato.patch",
         "theme-func.patch",
         "chromium-titlebuttons.patch",
+        "black-titlebutton-icons.patch",
     ]:
         path = (Path(patch_dir) / patch).relative_to(root)
         logger.info(f"Applying patch '{patch}', located at '{path}'")

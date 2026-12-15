@@ -1,0 +1,86 @@
+/* Match the 30px center spacing of the standard GTK 3 controls.
+   Keep vertical sizing and the native restore icon. */
+windowcontrols {
+  border-spacing: 0;
+}
+
+windowcontrols > button.image-button,
+headerbar windowcontrols.end > button.image-button:last-child {
+  min-width: 30px;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Leave a small gap between the outer hit target and the window edge. */
+headerbar windowcontrols.end:dir(ltr), headerbar windowcontrols.start:dir(rtl) {
+  margin-right: -3px;
+}
+
+headerbar windowcontrols.start:dir(ltr), headerbar windowcontrols.end:dir(rtl) {
+  margin-left: -3px;
+}
+
+windowcontrols > button.minimize {
+  --ctp-symbol: $minimize;
+  --ctp-disc: var(--warning-bg-color);
+}
+
+windowcontrols > button.maximize {
+  --ctp-symbol: $maximize;
+  --ctp-disc: var(--success-bg-color);
+}
+
+windowcontrols > button.close {
+  --ctp-symbol: $close;
+  --ctp-disc: var(--destructive-bg-color);
+}
+
+window.maximized windowcontrols > button.maximize {
+  --ctp-symbol: $unmaximize;
+}
+
+headerbar windowcontrols {
+  --ctp-backdrop: var(--ctp-native-disc, var(--ctp-dimmed-disc));
+}
+
+windowcontrols > button:backdrop {
+  --ctp-disc: var(--ctp-backdrop, var(--ctp-inactive-disc));
+}
+
+/* The disc stays on the button even if GTK skips an empty image layer. */
+windowcontrols > button.minimize,
+windowcontrols > button.maximize,
+windowcontrols > button.close {
+  background: radial-gradient(circle, var(--ctp-disc) 7.5px, transparent 8.5px);
+  transition: none;
+  box-shadow: none;
+}
+
+/* Only the child image changes on hover. Disable Adwaita's background
+   transition here so GTK never interpolates the SVG's size or position. */
+windowcontrols > button.minimize > image,
+windowcontrols > button.maximize > image,
+windowcontrols > button.close > image {
+  background: transparent;
+  background-position: center;
+  background-size: 16px 16px;
+  background-repeat: no-repeat;
+  transition: none;
+  color: transparent;
+  -gtk-icon-shadow: none;
+  box-shadow: none;
+}
+
+windowcontrols > button:hover > image,
+windowcontrols > button:active > image {
+  background-image: var(--ctp-symbol);
+}
+
+windowcontrols > button:focus-visible > image {
+  background-image: none;
+  color: black;
+}
+
+windowcontrols > button:active > image {
+  opacity: 0.8;
+}

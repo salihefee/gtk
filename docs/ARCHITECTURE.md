@@ -3,8 +3,10 @@
 [sources/build/gnome.py](../sources/build/gnome.py) generates three related styles from the selected Catppuccin palette.
 
 - Plain GTK 4 imports the installed GTK 4.24 Default stylesheet for the flavor and applies [widget colors](../sources/gnome/gtk.css). The high contrast branch delegates to GTK.
-- libadwaita 1.10 supplies its own widget styles. The user stylesheet contains only semantic [CSS variables](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1-latest/css-variables.html) on `:root`. Filled controls use the higher contrast of white and black. Latte uses a separate lightness limit for accent text.
+- libadwaita 1.10 supplies its own widget styles. The shared `colors.css` contains semantic [CSS variables](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1-latest/css-variables.html) on `:root` and the [window controls](../sources/gnome/window-controls.css). It is self-contained so it works when linked into the GTK configuration directory. The controls paint a disc on each button image and use 30px horizontal targets to match GTK 3 spacing while retaining native vertical sizing. Hover and press states use embedded GTK 3 SVGs. Keyboard focus uses native symbolic icons. Filled controls use the higher contrast of white and black. Latte uses a separate lightness limit for accent text.
 - Shell 51 loads the [User Themes stylesheet](../sources/gnome/gnome-shell.css) over its default stylesheet. The template targets Shell's St widgets, whose CSS syntax differs from GTK's. Unchanged rules come from Shell.
+
+The shared GTK stylesheet also includes [toast and banner colors](../sources/gnome/notifications.css). Plain GTK widget overrides cover switches, spin buttons, dropdowns, shortcut keys, scales, progress and level bars, and selected list and grid rows. Shell popup and notification backgrounds use translucent palette colors so background blur remains visible.
 
 When updating, compare the [GTK changes](https://github.com/GNOME/gtk/blob/4.24.2/NEWS), [libadwaita changes](https://github.com/GNOME/libadwaita/blob/1.10.0/NEWS) and [Shell changes](https://github.com/GNOME/gnome-shell/blob/51.2/NEWS). Check resource paths and selectors against the installed stylesheets.
 
@@ -22,7 +24,14 @@ LD_LIBRARY_PATH=/usr/lib/gnome-shell:/usr/lib/mutter-51 \
 python3 tests/check_styles.py shell build
 ```
 
-These checks catch load and syntax errors. For visual testing, check light and dark apps, selected rows, suggested actions, quick settings and the calendar.
+These checks catch load and syntax errors. Run the widget tests against a single unpacked theme with GTK 4.24 and libadwaita 1.10.
+
+```sh
+python3 tests/check_gtk4.py build/catppuccin-mocha-blue-standard+default
+```
+
+The tests realize GTK and libadwaita windows in separate processes with temporary theme and configuration directories. They check icon visibility at rest, on hover, while pressed and on keyboard focus, with and without high contrast.
+For visual testing, check light and dark apps, selected rows, suggested actions, quick settings and the calendar.
 
 ## Build pipeline
 

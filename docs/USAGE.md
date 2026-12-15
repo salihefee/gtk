@@ -21,7 +21,7 @@ Use `--dest` for a staging directory or `--from-artifact PATH` for a trusted the
 
 ## libadwaita
 
-To also apply the colors to libadwaita apps, include `--link` in the install command.
+To also apply the colors and window controls to libadwaita apps, include `--link` in the install command.
 
 ```sh
 .venv/bin/python install.py mocha blue --link
@@ -30,9 +30,13 @@ To also apply the colors to libadwaita apps, include `--link` in the install com
 This links the theme's `gtk-4.0/colors.css` to `$XDG_CONFIG_HOME/gtk-4.0/gtk.css` (normally `~/.config/gtk-4.0/gtk.css`).
 GTK loads this file for all GTK 4 apps in the account. The installer keeps existing files and unrelated links.
 If you maintain your own CSS, import the absolute path to `colors.css` at the top of that file instead.
-Apps with custom styles and sandboxed apps may differ. GTK 4 high contrast mode skips the palette overrides.
+Restart apps after installing. Windows using GTK’s standard controls show yellow minimize, green maximize and red close buttons. Hover or focus a button to see its symbol. High contrast keeps the platform colors and symbols. Apps with custom title bars and sandboxed apps may differ.
+
+To keep native controls, build with `--tweaks normal` and point your user stylesheet at that variant’s `gtk-4.0/colors.css`. A linked user stylesheet applies across GTK 4 apps, so keep it matched to the selected theme.
 
 ## GNOME Shell
+
+When using Blur My Shell, turn off its popup background override to allow the theme's translucent colors and media controls to appear. Popup blur can remain enabled. Installing this theme does not change extension settings.
 
 Install and enable [User Themes for Shell 51](https://extensions.gnome.org/extension/19/user-themes/).
 In GNOME Tweaks → Appearance, select `catppuccin-mocha-blue-standard+default` for Shell.
@@ -60,5 +64,5 @@ Restart affected apps. Remove the installed theme directory if no longer needed.
 
 Run `.venv/bin/python build.py --help` for choices. The default accent is Mauve.
 Use `--all-accents` to build every accent for a flavor and `--zip` to package each theme.
-Compact sizing, rimless windows and normal window controls apply to Colloid components.
+Compact sizing and rimless windows apply to Colloid components. The normal window controls tweak also works in GTK 4.
 The float tweak affects the Shell panel and black changes the window background for dark flavors.

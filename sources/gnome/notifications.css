@@ -1,0 +1,13 @@
+/* Libadwaita notification surfaces use literal grays instead of its palette. */
+toast {
+  background: var(--popover-bg-color);
+  color: var(--popover-fg-color);
+  --accent-color: var(--accent-bg-color);
+}
+
+toast button { color: inherit; }
+toast button:hover { background-color: var(--ctp-hover); }
+toast button:active { background-color: var(--ctp-border); }
+toast button:disabled { color: var(--ctp-muted); }
+
+banner { --banner-color: var(--ctp-border); }

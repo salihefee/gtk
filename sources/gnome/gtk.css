@@ -1,4 +1,4 @@
-/* Named theme for plain GTK. Adwaita applications load only colors.css. */
+/* Named theme for plain GTK. Libadwaita loads only the shared colors.css. */
 @media (prefers-contrast: more) {
   @import url("resource:///org/gtk/libgtk/theme/Default/gtk.css");
 }
@@ -8,26 +8,266 @@
 @import url("colors.css");
 
 @media not (prefers-contrast: more) {
-  .background {
+  headerbar:backdrop, .titlebar:backdrop {
+    background: var(--headerbar-backdrop-color);
+  }
+
+  /* Plain GTK dims the title alone, leaving the controls at full opacity. */
+  headerbar windowcontrols {
+    --ctp-native-disc: var(--ctp-inactive-disc);
+  }
+
+  .background, .view, textview > text, list, listview, gridview,
+  columnview, treeview.view, calendar, notebook > stack {
     background-color: var(--window-bg-color);
     color: var(--window-fg-color);
   }
 
-  headerbar, .sidebar {
-    background-image: none;
-    background-color: var(--headerbar-bg-color);
+  headerbar, .titlebar, .sidebar, .navigation-sidebar, actionbar > revealer > box,
+  searchbar > revealer > box, notebook > header, menubar {
+    background: var(--headerbar-bg-color);
     color: var(--headerbar-fg-color);
+    border-color: var(--headerbar-shade-color);
+    box-shadow: none;
   }
 
-  .view, textview > text, entry, list, popover > contents {
-    background-color: var(--view-bg-color);
-    color: var(--view-fg-color);
+  popover.menu.background > contents, popover.background > contents, popover.background > arrow, tooltip.background, .card {
+    background-color: var(--popover-bg-color);
+    color: var(--popover-fg-color);
+    border-color: var(--popover-shade-color);
   }
 
-  button.suggested-action, switch:checked, check:checked, radio:checked,
-  selection, row:selected, progress, highlight {
-    background-image: none;
-    background-color: var(--accent-bg-color);
+  dropdown popover listview.view, combobox popover listview.view {
+    background: transparent;
+    color: var(--popover-fg-color);
+  }
+
+  dropdown popover listview > row, combobox popover listview > row {
+    border-radius: 6px;
+  }
+
+  dropdown popover listview > row > box { border-spacing: 10px; }
+  dropdown popover .dropdown-searchbar { border-color: var(--ctp-border); }
+
+  shortcut > .keycap {
+    background: var(--card-bg-color);
+    color: var(--card-fg-color);
+    border-color: var(--ctp-border);
+    box-shadow: inset 0 -3px var(--ctp-hover);
+  }
+
+  columnview.view > header > button {
+    background: var(--card-bg-color);
+    color: var(--card-fg-color);
+    border-color: var(--ctp-border);
+  }
+
+  columnview.view > header > button:hover {
+    background: var(--ctp-hover);
+    color: var(--window-fg-color);
+  }
+
+  list:backdrop, listview:backdrop { background-color: var(--view-bg-color); }
+
+  .boxed-list, .boxed-list > row, .boxed-list > row:backdrop,
+  listview.separators.horizontal > row:not(.separator),
+  list.separators.horizontal > row:not(.separator),
+  columnview.column-separators > listview > row > cell,
+  listview.separators:not(.horizontal) > row:not(.separator),
+  list.separators:not(.horizontal) > row:not(.separator) {
+    border-color: var(--ctp-hover);
+  }
+
+  separator { background-color: var(--headerbar-shade-color); }
+  frame, scrolledwindow.frame { border-color: var(--ctp-border); }
+
+  button, button:disabled, .linked > button, entry, entry:disabled,
+  spinbutton:not(.vertical), spinbutton.vertical > text,
+  check, radio, check:active, radio:active, switch:disabled {
+    background: var(--card-bg-color);
+    border-color: var(--ctp-border);
+    color: var(--card-fg-color);
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    box-shadow: none;
+  }
+
+  /* GTK styles the numeric entry and its step buttons independently. */
+  spinbutton:not(.vertical) > button.image-button.up:not(.flat),
+  spinbutton:not(.vertical) > button.image-button.down:not(.flat) {
+    background: transparent;
+    border-color: var(--ctp-border);
+    color: var(--card-fg-color);
+    box-shadow: none;
+  }
+
+  :root spinbutton:not(.vertical) > button.image-button:not(.flat):disabled {
+    color: var(--ctp-muted);
+    background: transparent;
+  }
+
+  :root spinbutton:not(.vertical) > button.image-button:not(.flat):hover {
+    color: var(--window-fg-color);
+    background: var(--ctp-hover);
+  }
+
+  :root spinbutton:not(.vertical) > button.image-button:not(.flat):active {
+    background: var(--ctp-border);
+    box-shadow: none;
+  }
+
+  button:disabled { -gtk-icon-filter: none; }
+
+  button.flat, button.link, windowcontrols > button {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    color: inherit;
+  }
+
+  check:hover, radio:hover, button:hover, button.flat:hover, .linked > button:hover,
+  row.activatable:hover, listview > row:hover, dropdown popover listview > row.activatable:hover,
+  gridview > child:hover, modelbutton.flat:hover, modelbutton.flat:selected, menubar > item:hover,
+  notebook > header > tabs > tab:hover {
+    background: var(--ctp-hover);
+    color: var(--window-fg-color);
+  }
+
+  button:active, button.flat:active, button:checked, button:checked:hover, button.flat:checked,
+  .linked > button:active, .linked > button:checked, .linked > button:checked:hover {
+    background: var(--ctp-border);
+    border-color: var(--ctp-border);
+    color: var(--window-fg-color);
+    box-shadow: none;
+  }
+
+  link, button.link, label > link { color: var(--accent-color); }
+
+  entry:focus-within, spinbutton:not(.vertical):focus-within, spinbutton.vertical > text:focus-within {
+    border-color: var(--accent-bg-color);
+    outline-color: var(--accent-bg-color);
+  }
+
+  :root :focus:focus-visible, scale:focus:focus-visible > trough,
+  .boxed-list > row:focus:focus-visible, dropdown > button:focus:focus-visible {
+    outline-color: var(--accent-bg-color);
+  }
+
+  entry.error, spinbutton.error { border-color: var(--error-bg-color); }
+  entry.warning, spinbutton.warning { border-color: var(--warning-bg-color); }
+  .accent { color: var(--accent-color); }
+  .error, label.error, entry.error, spinbutton.error:not(.vertical) { color: var(--error-color); }
+  .warning, label.warning, entry.warning, spinbutton.warning:not(.vertical) { color: var(--warning-color); }
+  .success { color: var(--success-color); }
+
+  switch {
+    background: var(--ctp-border);
+    border-color: transparent;
+    border-radius: 99px;
+  }
+
+  /* Keep the native travel distance, with a three-pixel inset at both ends. */
+  :root switch > slider {
+    min-width: 20px;
+    min-height: 20px;
+    margin: 2px;
+    border: none;
+    background: var(--window-fg-color);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 18%);
+  }
+
+  :root switch:checked > slider { background: var(--window-bg-color); }
+
+  progressbar, scale > value, scale > marks { color: var(--ctp-muted); }
+
+  :root scale > trough, :root progressbar > trough, levelbar > trough > block.empty {
+    background: var(--ctp-hover);
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  scale > trough > fill { background: var(--ctp-border); border-color: transparent; }
+
+  /* Default uses directional PNGs for single-sided marks, including on hover. */
+  :root scale > trough > slider,
+  :root scale.horizontal.marks-before:not(.marks-after) > trough > slider,
+  :root scale.horizontal.marks-after:not(.marks-before) > trough > slider,
+  :root scale.vertical.marks-before:not(.marks-after) > trough > slider,
+  :root scale.vertical.marks-after:not(.marks-before) > trough > slider {
+    min-width: 18px;
+    min-height: 18px;
+    margin: -9px;
+    border: 1px solid var(--ctp-border);
+    border-radius: 50%;
+    background: var(--window-fg-color);
+    box-shadow: var(--ctp-slider-shadow, 0 1px 2px rgb(0 0 0 / 18%));
+  }
+
+  scale > trough > slider:hover, scale > trough > slider:active {
+    --ctp-slider-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-bg-color) 25%, transparent);
+  }
+
+  switch:checked, :root check:checked, :root radio:checked,
+  :root check:indeterminate, :root radio:indeterminate, selection,
+  row:selected, row.activatable:selected:hover, :root listview > row:selected,
+  :root gridview > child:selected, dropdown popover listview > row.activatable:selected,
+  dropdown popover listview > row.activatable:selected:hover,
+  combobox popover listview > row.activatable:selected,
+  combobox popover listview > row.activatable:selected:hover,
+  flowbox > flowboxchild:selected,
+  .view:selected, .view:selected:focus, textview > text > selection:focus-within,
+  textview > text > selection, entry > text > selection, calendar > grid > label.day-number:selected,
+  progressbar > trough > progress, scale > trough > highlight,
+  levelbar > trough > block.filled {
+    background: var(--accent-bg-color);
     color: var(--accent-fg-color);
+    border-color: transparent;
+    box-shadow: none;
+    text-shadow: none;
+  }
+
+  button.suggested-action {
+    --ctp-action-bg: var(--accent-bg-color);
+    --ctp-action-fg: var(--accent-fg-color);
+  }
+
+  button.destructive-action {
+    --ctp-action-bg: var(--destructive-bg-color);
+    --ctp-action-fg: var(--destructive-fg-color);
+  }
+
+  button.suggested-action, button.destructive-action {
+    background: var(--ctp-action-bg);
+    color: var(--ctp-action-fg);
+    box-shadow: none;
+    text-shadow: none;
+    border-color: transparent;
+  }
+
+  button.suggested-action:hover, button.suggested-action:active,
+  button.destructive-action:hover, button.destructive-action:active {
+    background: color-mix(in srgb, var(--ctp-action-bg) 90%, var(--ctp-action-fg));
+    color: var(--ctp-action-fg);
+    border-color: transparent;
+    text-shadow: none;
+  }
+
+  button.suggested-action:active, button.destructive-action:active {
+    background: color-mix(in srgb, var(--ctp-action-bg) 82%, var(--ctp-action-fg));
+  }
+
+  scrollbar, scrollbar.overlay-indicator.hovering { background: transparent; }
+  scrollbar > range > trough > slider:hover:active { background-color: var(--accent-bg-color); }
+  scrollbar > range > trough > slider { background-color: var(--ctp-muted); }
+  scrollbar > range > trough > slider:hover { background-color: var(--window-fg-color); }
+
+  notebook > header.top > tabs > tab:checked { box-shadow: inset 0 -3px var(--accent-bg-color); }
+  notebook > header.bottom > tabs > tab:checked { box-shadow: inset 0 3px var(--accent-bg-color); }
+  notebook > header.left > tabs > tab:checked { box-shadow: inset -3px 0 var(--accent-bg-color); }
+  notebook > header.right > tabs > tab:checked { box-shadow: inset 3px 0 var(--accent-bg-color); }
+
+  button:disabled, entry:disabled, spinbutton:disabled, switch:disabled,
+  check:disabled, radio:disabled, scale:disabled, progressbar:disabled {
+    opacity: 0.55;
   }
 }
