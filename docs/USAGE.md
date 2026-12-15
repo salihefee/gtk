@@ -42,7 +42,6 @@ Install and enable [User Themes for Shell 51](https://extensions.gnome.org/exten
 In GNOME Tweaks → Appearance, select `catppuccin-mocha-blue-standard+default` for Shell.
 The theme colors the panel, menus, quick settings, notifications, search and dash.
 Shell extensions may override those styles. Use the default Shell theme for high contrast.
-If you use Blur My Shell, enable **Preserve Shell Theme** in its popup settings. This keeps the blur and lets the theme color Quick Settings controls.
 
 ## Switching or reverting
 
