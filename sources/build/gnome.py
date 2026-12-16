@@ -116,6 +116,7 @@ def build_gnome(ctx: BuildContext):
         text=c.text.hex,
         subtext=c.subtext0.hex,
         weekend=c.subtext1.hex,
+        warning=c.yellow.hex,
         muted=c.overlay1.hex,
         event_dot="calendar-today-light.svg"
         if ctx.flavor.dark or foreground(ctx.accent) == "#000000"

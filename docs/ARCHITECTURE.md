@@ -12,6 +12,8 @@ When updating, compare the [GTK changes](https://github.com/GNOME/gtk/blob/4.24.
 
 See the [Shell 46–51 changes and remaining system accents](SHELL.md) for version-specific details.
 
+See [the systematic theme audit](TESTING.md) for rendered widget states, computed Shell checks and the repeatable palette matrix.
+
 ## Validation
 
 Build unpacked themes into `build` and run each parser in a separate process with system Python, PyGObject and a graphical session. These paths match CachyOS. Other distributions may install the Shell and Mutter libraries elsewhere.

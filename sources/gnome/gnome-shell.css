@@ -1,4 +1,440 @@
 /* User Themes layers this over Shell's default stylesheet. */
+/* Shared Shell control states. More specific quick-setting and calendar rules
+ * below retain their accent and selection treatment. */
+.button,
+.icon-button,
+.notification-button,
+.message .message-header .message-expand-button,
+.message .message-header .message-close-button,
+.popup-menu-item,
+.popup-sub-menu .popup-menu-item,
+.switcher-list .item-box,
+.list-search-result,
+.search-provider-icon,
+.overview-tile,
+.grid-search-result,
+.app-folder-dialog .overview-tile,
+.app-folder-dialog .grid-search-result,
+.app-folder-dialog .page-navigation-arrow,
+.app-folder,
+.page-indicator .page-indicator-icon {
+  color: $text;
+  background-color: transparent;
+}
+
+.button:hover,
+.button:selected,
+.button:checked,
+.button:highlighted,
+.button:focus:hover,
+.button:checked:hover,
+.button:selected:hover,
+.button:highlighted:hover,
+.icon-button:hover,
+.icon-button:selected,
+.icon-button:checked,
+.icon-button:highlighted,
+.icon-button:focus:hover,
+.icon-button:checked:hover,
+.icon-button:selected:hover,
+.icon-button:highlighted:hover,
+.notification-button:hover,
+.notification-button:selected,
+.notification-button:checked,
+.notification-button:highlighted,
+.notification-button:focus:hover,
+.notification-button:checked:hover,
+.notification-button:selected:hover,
+.notification-button:highlighted:hover,
+.message .message-header .message-expand-button:hover,
+.message .message-header .message-expand-button:selected,
+.message .message-header .message-expand-button:checked,
+.message .message-header .message-expand-button:highlighted,
+.message .message-header .message-expand-button:focus:hover,
+.message .message-header .message-expand-button:checked:hover,
+.message .message-header .message-expand-button:selected:hover,
+.message .message-header .message-expand-button:highlighted:hover,
+.message .message-header .message-close-button:hover,
+.message .message-header .message-close-button:selected,
+.message .message-header .message-close-button:checked,
+.message .message-header .message-close-button:highlighted,
+.message .message-header .message-close-button:focus:hover,
+.message .message-header .message-close-button:checked:hover,
+.message .message-header .message-close-button:selected:hover,
+.message .message-header .message-close-button:highlighted:hover,
+.popup-menu-item:hover,
+.popup-menu-item:selected,
+.popup-menu-item:checked,
+.popup-menu-item:highlighted,
+.popup-menu-item:focus:hover,
+.popup-menu-item:checked:hover,
+.popup-menu-item:selected:hover,
+.popup-menu-item:highlighted:hover,
+.popup-sub-menu .popup-menu-item:hover,
+.popup-sub-menu .popup-menu-item:selected,
+.popup-sub-menu .popup-menu-item:checked,
+.popup-sub-menu .popup-menu-item:highlighted,
+.popup-sub-menu .popup-menu-item:focus:hover,
+.popup-sub-menu .popup-menu-item:checked:hover,
+.popup-sub-menu .popup-menu-item:selected:hover,
+.popup-sub-menu .popup-menu-item:highlighted:hover,
+.switcher-list .item-box:hover,
+.switcher-list .item-box:selected,
+.switcher-list .item-box:checked,
+.switcher-list .item-box:highlighted,
+.switcher-list .item-box:focus:hover,
+.switcher-list .item-box:checked:hover,
+.switcher-list .item-box:selected:hover,
+.switcher-list .item-box:highlighted:hover,
+.list-search-result:hover,
+.list-search-result:selected,
+.list-search-result:checked,
+.list-search-result:highlighted,
+.list-search-result:focus:hover,
+.list-search-result:checked:hover,
+.list-search-result:selected:hover,
+.list-search-result:highlighted:hover,
+.search-provider-icon:hover,
+.search-provider-icon:selected,
+.search-provider-icon:checked,
+.search-provider-icon:highlighted,
+.search-provider-icon:focus:hover,
+.search-provider-icon:checked:hover,
+.search-provider-icon:selected:hover,
+.search-provider-icon:highlighted:hover,
+.overview-tile:hover,
+.overview-tile:selected,
+.overview-tile:checked,
+.overview-tile:highlighted,
+.overview-tile:focus:hover,
+.overview-tile:checked:hover,
+.overview-tile:selected:hover,
+.overview-tile:highlighted:hover,
+.grid-search-result:hover,
+.grid-search-result:selected,
+.grid-search-result:checked,
+.grid-search-result:highlighted,
+.grid-search-result:focus:hover,
+.grid-search-result:checked:hover,
+.grid-search-result:selected:hover,
+.grid-search-result:highlighted:hover,
+.app-folder-dialog .overview-tile:hover,
+.app-folder-dialog .overview-tile:selected,
+.app-folder-dialog .overview-tile:checked,
+.app-folder-dialog .overview-tile:highlighted,
+.app-folder-dialog .overview-tile:focus:hover,
+.app-folder-dialog .overview-tile:checked:hover,
+.app-folder-dialog .overview-tile:selected:hover,
+.app-folder-dialog .overview-tile:highlighted:hover,
+.app-folder-dialog .grid-search-result:hover,
+.app-folder-dialog .grid-search-result:selected,
+.app-folder-dialog .grid-search-result:checked,
+.app-folder-dialog .grid-search-result:highlighted,
+.app-folder-dialog .grid-search-result:focus:hover,
+.app-folder-dialog .grid-search-result:checked:hover,
+.app-folder-dialog .grid-search-result:selected:hover,
+.app-folder-dialog .grid-search-result:highlighted:hover,
+.app-folder-dialog .page-navigation-arrow:hover,
+.app-folder-dialog .page-navigation-arrow:selected,
+.app-folder-dialog .page-navigation-arrow:checked,
+.app-folder-dialog .page-navigation-arrow:highlighted,
+.app-folder-dialog .page-navigation-arrow:focus:hover,
+.app-folder-dialog .page-navigation-arrow:checked:hover,
+.app-folder-dialog .page-navigation-arrow:selected:hover,
+.app-folder-dialog .page-navigation-arrow:highlighted:hover,
+.app-folder:hover,
+.app-folder:selected,
+.app-folder:checked,
+.app-folder:highlighted,
+.app-folder:focus:hover,
+.app-folder:checked:hover,
+.app-folder:selected:hover,
+.app-folder:highlighted:hover,
+.page-indicator .page-indicator-icon:hover,
+.page-indicator .page-indicator-icon:selected,
+.page-indicator .page-indicator-icon:checked,
+.page-indicator .page-indicator-icon:highlighted,
+.page-indicator .page-indicator-icon:focus:hover,
+.page-indicator .page-indicator-icon:checked:hover,
+.page-indicator .page-indicator-icon:selected:hover,
+.page-indicator .page-indicator-icon:highlighted:hover {
+  background-color: $hover;
+  color: $text;
+}
+
+.button:active,
+.button:active:hover,
+.button:active:focus,
+.button:checked:active,
+.button:selected:active,
+.button:highlighted:active,
+.icon-button:active,
+.icon-button:active:hover,
+.icon-button:active:focus,
+.icon-button:checked:active,
+.icon-button:selected:active,
+.icon-button:highlighted:active,
+.notification-button:active,
+.notification-button:active:hover,
+.notification-button:active:focus,
+.notification-button:checked:active,
+.notification-button:selected:active,
+.notification-button:highlighted:active,
+.message .message-header .message-expand-button:active,
+.message .message-header .message-expand-button:active:hover,
+.message .message-header .message-expand-button:active:focus,
+.message .message-header .message-expand-button:checked:active,
+.message .message-header .message-expand-button:selected:active,
+.message .message-header .message-expand-button:highlighted:active,
+.message .message-header .message-close-button:active,
+.message .message-header .message-close-button:active:hover,
+.message .message-header .message-close-button:active:focus,
+.message .message-header .message-close-button:checked:active,
+.message .message-header .message-close-button:selected:active,
+.message .message-header .message-close-button:highlighted:active,
+.popup-menu-item:active,
+.popup-menu-item:active:hover,
+.popup-menu-item:active:focus,
+.popup-menu-item:checked:active,
+.popup-menu-item:selected:active,
+.popup-menu-item:highlighted:active,
+.popup-sub-menu .popup-menu-item:active,
+.popup-sub-menu .popup-menu-item:active:hover,
+.popup-sub-menu .popup-menu-item:active:focus,
+.popup-sub-menu .popup-menu-item:checked:active,
+.popup-sub-menu .popup-menu-item:selected:active,
+.popup-sub-menu .popup-menu-item:highlighted:active,
+.switcher-list .item-box:active,
+.switcher-list .item-box:active:hover,
+.switcher-list .item-box:active:focus,
+.switcher-list .item-box:checked:active,
+.switcher-list .item-box:selected:active,
+.switcher-list .item-box:highlighted:active,
+.list-search-result:active,
+.list-search-result:active:hover,
+.list-search-result:active:focus,
+.list-search-result:checked:active,
+.list-search-result:selected:active,
+.list-search-result:highlighted:active,
+.search-provider-icon:active,
+.search-provider-icon:active:hover,
+.search-provider-icon:active:focus,
+.search-provider-icon:checked:active,
+.search-provider-icon:selected:active,
+.search-provider-icon:highlighted:active,
+.overview-tile:active,
+.overview-tile:active:hover,
+.overview-tile:active:focus,
+.overview-tile:checked:active,
+.overview-tile:selected:active,
+.overview-tile:highlighted:active,
+.grid-search-result:active,
+.grid-search-result:active:hover,
+.grid-search-result:active:focus,
+.grid-search-result:checked:active,
+.grid-search-result:selected:active,
+.grid-search-result:highlighted:active,
+.app-folder-dialog .overview-tile:active,
+.app-folder-dialog .overview-tile:active:hover,
+.app-folder-dialog .overview-tile:active:focus,
+.app-folder-dialog .overview-tile:checked:active,
+.app-folder-dialog .overview-tile:selected:active,
+.app-folder-dialog .overview-tile:highlighted:active,
+.app-folder-dialog .grid-search-result:active,
+.app-folder-dialog .grid-search-result:active:hover,
+.app-folder-dialog .grid-search-result:active:focus,
+.app-folder-dialog .grid-search-result:checked:active,
+.app-folder-dialog .grid-search-result:selected:active,
+.app-folder-dialog .grid-search-result:highlighted:active,
+.app-folder-dialog .page-navigation-arrow:active,
+.app-folder-dialog .page-navigation-arrow:active:hover,
+.app-folder-dialog .page-navigation-arrow:active:focus,
+.app-folder-dialog .page-navigation-arrow:checked:active,
+.app-folder-dialog .page-navigation-arrow:selected:active,
+.app-folder-dialog .page-navigation-arrow:highlighted:active,
+.app-folder:active,
+.app-folder:active:hover,
+.app-folder:active:focus,
+.app-folder:checked:active,
+.app-folder:selected:active,
+.app-folder:highlighted:active,
+.page-indicator .page-indicator-icon:active,
+.page-indicator .page-indicator-icon:active:hover,
+.page-indicator .page-indicator-icon:active:focus,
+.page-indicator .page-indicator-icon:checked:active,
+.page-indicator .page-indicator-icon:selected:active,
+.page-indicator .page-indicator-icon:highlighted:active {
+  background-color: $border;
+  color: $text;
+}
+
+.button:focus,
+.icon-button:focus,
+.notification-button:focus,
+.message .message-header .message-expand-button:focus,
+.message .message-header .message-close-button:focus,
+.popup-menu-item:focus,
+.popup-sub-menu .popup-menu-item:focus,
+.switcher-list .item-box:focus,
+.list-search-result:focus,
+.search-provider-icon:focus,
+.overview-tile:focus,
+.grid-search-result:focus,
+.app-folder-dialog .overview-tile:focus,
+.app-folder-dialog .grid-search-result:focus,
+.app-folder-dialog .page-navigation-arrow:focus,
+.app-folder:focus,
+.page-indicator .page-indicator-icon:focus {
+  box-shadow: inset 0 0 0 2px $accent !important;
+  color: $text;
+}
+
+.button:insensitive,
+.icon-button:insensitive,
+.notification-button:insensitive,
+.message .message-header .message-expand-button:insensitive,
+.message .message-header .message-close-button:insensitive,
+.popup-menu-item:insensitive,
+.popup-sub-menu .popup-menu-item:insensitive,
+.switcher-list .item-box:insensitive,
+.list-search-result:insensitive,
+.search-provider-icon:insensitive,
+.overview-tile:insensitive,
+.grid-search-result:insensitive,
+.app-folder-dialog .overview-tile:insensitive,
+.app-folder-dialog .grid-search-result:insensitive,
+.app-folder-dialog .page-navigation-arrow:insensitive,
+.app-folder:insensitive,
+.page-indicator .page-indicator-icon:insensitive {
+  color: $muted;
+}
+
+.button:drop,
+.icon-button:drop,
+.notification-button:drop,
+.message .message-header .message-expand-button:drop,
+.message .message-header .message-close-button:drop,
+.popup-menu-item:drop,
+.popup-sub-menu .popup-menu-item:drop,
+.switcher-list .item-box:drop,
+.list-search-result:drop,
+.search-provider-icon:drop,
+.overview-tile:drop,
+.grid-search-result:drop,
+.app-folder-dialog .overview-tile:drop,
+.app-folder-dialog .grid-search-result:drop,
+.app-folder-dialog .page-navigation-arrow:drop,
+.app-folder:drop,
+.page-indicator .page-indicator-icon:drop {
+  background-color: st-mix($accent, transparent, 20%);
+  box-shadow: inset 0 0 0 2px $accent;
+}
+
+StEntry,
+.search-entry,
+.app-folder-dialog .folder-name-container .folder-name-entry,
+.lg-dialog StEntry,
+.login-dialog .login-dialog-prompt-entry,
+.unlock-dialog .login-dialog-prompt-entry {
+  background-color: $surface;
+  color: $text;
+  selection-background-color: $accent;
+  selected-color: $on_accent;
+}
+
+StEntry:hover,
+.search-entry:hover,
+.app-folder-dialog .folder-name-container .folder-name-entry:hover,
+.lg-dialog StEntry:hover,
+.login-dialog .login-dialog-prompt-entry:hover,
+.unlock-dialog .login-dialog-prompt-entry:hover {
+  background-color: $hover;
+  color: $text;
+}
+
+StEntry:focus,
+.search-entry:focus,
+.app-folder-dialog .folder-name-container .folder-name-entry:focus,
+.lg-dialog StEntry:focus,
+.login-dialog .login-dialog-prompt-entry:focus,
+.unlock-dialog .login-dialog-prompt-entry:focus {
+  background-color: $surface;
+  color: $text;
+  box-shadow: inset 0 0 0 2px $accent !important;
+}
+
+StEntry:insensitive,
+.search-entry:insensitive,
+.app-folder-dialog .folder-name-container .folder-name-entry:insensitive,
+.lg-dialog StEntry:insensitive,
+.login-dialog .login-dialog-prompt-entry:insensitive,
+.unlock-dialog .login-dialog-prompt-entry:insensitive {
+  background-color: $surface;
+  color: $muted;
+}
+
+StEntry StLabel.hint-text,
+.search-entry StLabel.hint-text,
+.lg-dialog StEntry StLabel.hint-text {
+  color: $subtext;
+}
+
+.popup-sub-menu,
+.switcher-list,
+.workspace-switcher,
+.resize-popup,
+.screenshot-ui-panel,
+.app-folder-dialog,
+.workspace-thumbnails .workspace-thumbnail,
+.dash-label,
+.window-caption,
+.screenshot-ui-tooltip {
+  background-color: $base;
+  color: $text;
+  border-color: $border;
+}
+
+.search-statustext,
+.search-provider-icon .list-search-provider-content .list-search-provider-details,
+.dialog-list .dialog-list-box .dialog-list-item .dialog-list-item-description,
+.prompt-dialog .prompt-dialog-info-label {
+  color: $subtext;
+}
+
+.caps-lock-warning-label,
+.prompt-dialog .prompt-dialog-error-label,
+.end-session-dialog .end-session-dialog-battery-warning,
+.end-session-dialog .dialog-list-title {
+  color: $warning;
+}
+
+.prompt-dialog .prompt-dialog-error-label,
+.end-session-dialog .end-session-dialog-battery-warning,
+.end-session-dialog .dialog-list-title {
+  background-color: st-mix($warning, transparent, 12%);
+}
+
+.prompt-dialog .prompt-dialog-info-label {
+  background-color: $surface;
+}
+
+.popup-separator-menu-item .popup-separator-menu-item-separator,
+.popup-sub-menu .popup-separator-menu-item .popup-separator-menu-item-separator {
+  background-color: $border;
+}
+
+.switcher-arrow,
+.switcher-arrow:highlighted {
+  color: $text;
+  border-color: $text;
+}
+
+.tile-preview {
+  background-color: st-mix($accent, transparent, 50%);
+  border-color: $accent;
+}
+
+
 #panel {
   background-color: $mantle;
   $panel
@@ -81,6 +517,8 @@
   box-shadow: inset 0 0 0 2px $accent !important;
 }
 
+.quick-slider .icon-button:active:focus,
+.quick-settings-system-item .icon-button:active:focus,
 .quick-toggle:checked:focus,
 .quick-toggle-has-menu .quick-toggle-menu-button:checked:focus {
   box-shadow: inset 0 0 0 2px $on_accent !important;
@@ -98,6 +536,65 @@
 
 .search-entry:focus {
   border-color: $accent;
+}
+
+/* Shell entries and modal actions have their own literal colors and focus shadows. */
+.modal-dialog StEntry {
+  background-color: $surface;
+  color: $text;
+  selection-background-color: $accent;
+  selected-color: $on_accent;
+}
+
+.modal-dialog StEntry:hover {
+  background-color: $hover;
+  color: $text;
+}
+
+.modal-dialog StEntry:focus {
+  background-color: $surface;
+  color: $text;
+  box-shadow: inset 0 0 0 2px $accent !important;
+}
+
+.modal-dialog StEntry:insensitive {
+  background-color: $surface;
+  color: $muted;
+}
+
+.modal-dialog StEntry StLabel.hint-text { color: $subtext; }
+.modal-dialog StEntry StIcon { color: $text; }
+
+.modal-dialog .modal-dialog-button-box .modal-dialog-button {
+  background-color: $surface;
+  color: $text;
+}
+
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:hover,
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:focus:hover,
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:checked:hover {
+  background-color: $hover;
+  color: $text;
+}
+
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:focus {
+  background-color: $surface;
+  color: $text;
+  box-shadow: inset 0 0 0 2px $accent !important;
+}
+
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:active,
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:active:hover,
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:active:focus,
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:checked,
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:checked:active {
+  background-color: $border;
+  color: $text;
+}
+
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:insensitive {
+  background-color: $surface;
+  color: $muted;
 }
 
 /* Date menu. Shell sets important foregrounds on the month and today. */
@@ -219,3 +716,28 @@
 .message:hover { background-color: $hover; }
 .message-media-control StIcon { color: $text; }
 .message-media-control:insensitive StIcon { color: $muted; }
+
+.quick-toggle:insensitive, .quick-toggle-has-menu .quick-toggle-menu-button:insensitive,
+.quick-settings-system-item .icon-button:insensitive, .quick-slider .icon-button:insensitive,
+.calendar .calendar-day:insensitive, .calendar .calendar-month-header .pager-button:insensitive,
+.calendar .calendar-month-header .calendar-month-label:insensitive,
+.datemenu-today-button:insensitive, .events-button:insensitive, .weather-button:insensitive,
+.world-clocks-button:insensitive, .message-list-controls .message-list-clear-button:insensitive,
+.message-notification-group .message-collapse-button:insensitive {
+  color: $muted;
+}
+
+.calendar .calendar-month-header .calendar-month-label:focus,
+.message-media-control:focus, .events-button:focus, .weather-button:focus,
+.world-clocks-button:focus, .message-list-controls .message-list-clear-button:focus,
+.message-notification-group .message-collapse-button:focus {
+  box-shadow: inset 0 0 0 2px $accent !important;
+}
+.calendar .calendar-month-header .calendar-month-label:insensitive { color: $muted !important; }
+
+.toggle-switch { color: $text; background-color: $surface; }
+.toggle-switch:hover { background-color: $hover; }
+.toggle-switch .handle { background-color: $text; }
+.toggle-switch:checked { background-color: $accent; color: $on_accent; }
+.toggle-switch:checked:hover { background-color: st-mix($accent, $on_accent, 90%); }
+.toggle-switch:checked .handle { background-color: $on_accent; }

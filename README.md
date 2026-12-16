@@ -33,7 +33,7 @@ gsettings set org.gnome.desktop.interface gtk-theme 'catppuccin-mocha-blue-stand
 The optional `--link` applies the shared stylesheet to libadwaita apps. Restart apps to load it. For Shell, enable User Themes and select the same theme in GNOME Tweaks. See [installation and rollback](docs/USAGE.md) for existing user stylesheets, native window controls, high contrast and sandbox limitations.
 
 The archived upstream releases do not include these changes.
-See [architecture](docs/ARCHITECTURE.md) for how the styles are generated and tested.
+See [architecture](docs/ARCHITECTURE.md) for how styles are generated and [the theme audit](docs/TESTING.md) for widget galleries and state checks.
 
 ## Credits
 
