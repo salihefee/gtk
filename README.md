@@ -3,7 +3,7 @@
 This fork of [Catppuccin GTK](https://github.com/catppuccin/gtk) targets GNOME Shell 51, GTK 4.24, libadwaita 1.10 and GTK 3.24.
 It keeps Colloid for GTK 3 and uses the current GNOME styles for widget layout in GTK 4 and Shell.
 
-GTK 4 styling covers switches, text and number fields, dropdowns, shortcut keys, sliders, progress and level bars, and list and grid selections. GTK 3 and GTK 4 share colored window controls with black hover symbols. Libadwaita receives the palette, window controls, and toast and banner colors through an optional user stylesheet.
+GTK 4 styling covers switches, text and number fields, dropdowns, shortcut keys, sliders, progress and level bars, and list and grid selections. GTK 3 and GTK 4 share colored window controls with white hover symbols. Libadwaita receives the palette, window controls, and toast and banner colors through an optional user stylesheet.
 
 Shell styling includes the panel, quick settings, calendar, translucent notification cards and media playback controls. These changes apply to all four flavors and all 14 accents. When using Blur My Shell, disable its popup background override so the theme can supply the colors while blur remains enabled.
 

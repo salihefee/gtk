@@ -34,15 +34,6 @@ def build_all(git_root, args, colloid_dir, colloid_tmp_dir):
         patch_dir = git_root + "/sources/patches/colloid/"
         apply_colloid_patches(colloid_tmp_dir, patch_dir)
 
-    if not tweaks.has("normal"):
-        # Recolor the temporary artwork before GTK 3 copies it and GTK 4
-        # embeds it. Include the double-resolution Chromium assets.
-        symbols = Path(src_dir) / "assets/gtk/symbolics"
-        for role in ("minimize", "maximize", "unmaximize", "close"):
-            for scale in ("", "@2"):
-                svg = symbols / f"{role}-symbolic{scale}.svg"
-                svg.write_bytes(svg.read_bytes().replace(b"#ffffff", b"#000000"))
-
     accents = args.accents
     if args.all_accents:
         accents = [

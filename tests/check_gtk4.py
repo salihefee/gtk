@@ -55,8 +55,8 @@ def check(theme, adwaita, high_contrast):
                 raise AssertionError(f"Missing GTK 3 hover symbol: {name}")
             for scale in ("", "@2"):
                 svg = (assets / f"{name}-symbolic{scale}.svg").read_bytes()
-                if not re.search(rb'fill[:=]"?#000000', svg):
-                    raise AssertionError(f"Expected black artwork: {name}{scale}")
+                if not re.search(rb'fill[:=]"?#ffffff', svg):
+                    raise AssertionError(f"Expected white artwork: {name}{scale}")
     buttons = {
         role: button
         for button in controls
@@ -83,6 +83,12 @@ def check(theme, adwaita, high_contrast):
             if (image.get_color().alpha > 0) != native:
                 raise AssertionError(f"{role}: unexpected native icon for {flag}")
             button.unset_state_flags(flag)
+        if not (normal or high_contrast):
+            focused_hover = Gtk.StateFlags.FOCUS_VISIBLE | Gtk.StateFlags.PRELIGHT
+            button.set_state_flags(focused_hover, False)
+            if image.get_color().alpha > 0:
+                raise AssertionError(f"{role}: expected hover artwork during keyboard focus")
+            button.unset_state_flags(focused_hover)
     window.destroy()
 
 

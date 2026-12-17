@@ -13,6 +13,10 @@ from gi.repository import St, Gio
 
 # Each sequence describes the real actor ancestry used by Shell's stylesheet.
 CASES = [
+    ['screenshot-ui-panel','screenshot-ui-type-button'],
+    ['screenshot-ui-panel','screenshot-ui-show-pointer-button'],
+    ['screenshot-ui-panel','screenshot-ui-shot-cast-button'],
+    ['screenshot-ui-close-button'],
     ['button'], ['icon-button'], ['notification-button'], ['popup-menu-item'],
     ['popup-sub-menu', 'popup-menu-item'], ['switcher-list', 'item-box'],
     ['list-search-result'], ['search-provider-icon'], ['overview-tile'],
@@ -59,6 +63,8 @@ def check(theme_path, stock, keep):
             expected = muted if state == 'insensitive' else colors['--window-fg-color']
             accented = state and 'checked' in state and path[-1] in ('quick-toggle', 'quick-toggle-menu-button')
             accented = accented or (state and 'active' in state and path in (['quick-settings-system-item','icon-button'],['quick-slider','icon-button']))
+            if path[-1].startswith('screenshot-ui-') and state and ('checked' in state or 'selected' in state):
+                accented = True
             if accented: expected = colors['--overview-bg-color'] if 'latte' not in theme_path.name else colors['--accent-fg-color']
             if color != expected+'ff':
                 raise AssertionError(f'{theme_path.name} {path} {state}: foreground {color}, expected {expected}')
@@ -80,6 +86,28 @@ def check(theme_path, stock, keep):
                 if not shadow or shadow.color.to_string() != colors['--accent-bg-color']+'ff':
                     raise AssertionError(f'{theme_path.name} {path} entry {state}: wrong focus ring')
             count += 1
+    # Screenshot controls include painted children and custom recording states.
+    root = ctx.get_root_node()
+    for state, role in [(None, '--window-fg-color'), ('hover', '--accent-bg-color'),
+                        ('focus', '--accent-bg-color'), ('cast', '--destructive-bg-color')]:
+        button = node(root, 'screenshot-ui-capture-button', state)
+        circle = node(button, 'screenshot-ui-capture-button-circle')
+        if circle.get_background_color().to_string() != colors[role]+'ff':
+            raise AssertionError(f'{theme_path.name}: screenshot capture {state} uses wrong color')
+        count += 1
+    for classes, role in [('screenshot-ui-area-selector-handle','--accent-bg-color'),
+                          ('screenshot-ui-window-selector','--window-bg-color'),
+                          ('screenshot-ui-shot-cast-container','--card-bg-color')]:
+        n = node(root, classes)
+        if n.get_background_color().to_string() != colors[role]+'ff':
+            raise AssertionError(f'{theme_path.name}: screenshot {classes} uses wrong color')
+        count += 1
+    selected = node(root, 'screenshot-ui-window-selector-window', 'checked')
+    checkmark = node(selected, 'screenshot-ui-window-selector-check')
+    expected = colors['--overview-bg-color'] if 'latte' not in theme_path.name else colors['--accent-fg-color']
+    if checkmark.get_background_color().to_string() != colors['--accent-bg-color']+'ff' or checkmark.get_foreground_color().to_string() != expected+'ff':
+        raise AssertionError(f'{theme_path.name}: selected screenshot window uses wrong colors')
+    count += 1
     keep.append((nodes, ctx, theme))
     return count
 

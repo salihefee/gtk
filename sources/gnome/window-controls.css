@@ -76,7 +76,7 @@ windowcontrols > button:active > image {
   background-image: var(--ctp-symbol);
 }
 
-windowcontrols > button:focus-visible > image {
+windowcontrols > button:focus-visible:not(:hover):not(:active) > image {
   background-image: none;
   color: black;
 }

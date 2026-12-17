@@ -22,7 +22,7 @@ Each GTK/libadwaita palette gets fourteen gallery pages and ten simulated states
 
 The C bridge serializes GTK's render nodes because PyGObject cannot marshal these nodes directly. Colors are attributed to the deepest painted node so container snapshots do not duplicate their descendants' findings. Intrinsic artwork in the icon and picture samples is excluded. The scanner checks exact platform color literals, and it cannot prove that all derived colors or textures are correct.
 
-Shell checks create theme nodes with actor ancestry matching the platform stylesheet. They cover menu items, nested menus, buttons, notifications, media controls, quick settings, calendar controls, search results, app folders, switchers, modal actions and entries, including combined states. They do not open real authentication dialogs.
+Shell checks create theme nodes with actor ancestry matching the platform stylesheet. They cover menu items, nested menus, buttons, notifications, media controls, quick settings, calendar controls, search results, app folders, switchers, modal actions and entries, screenshot controls and recording states, including combined states. They do not open real authentication dialogs.
 
 The existing control tests also check high contrast, native-control variants, embedded artwork and button geometry.
 
